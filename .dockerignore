@@ -1,0 +1,23 @@
+.git
+.github
+.gitignore
+.env
+.env.*
+output
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+venv
+assets
+docs
+scripts
+*.md
+docker-compose.yml
+
+# Full OurAirports downloads (~12 MB): mounted at run time, never baked in.
+airports.csv
+countries.csv
+data/*
+!data/airports_sample.csv
+!data/countries_sample.csv

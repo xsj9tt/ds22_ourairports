@@ -1,0 +1,13 @@
+# Pipeline output (keep the folder)
+output/*
+!output/.gitkeep
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/

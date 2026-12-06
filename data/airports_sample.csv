@@ -1,0 +1,21 @@
+id,ident,type,name,latitude_deg,longitude_deg,elevation_ft,continent,iso_country,iso_region,municipality,scheduled_service,icao_code,iata_code,gps_code,local_code,home_link,wikipedia_link,keywords
+3039,FYWH,large_airport,Hosea Kutako International Airport,-22.4799,17.4709,5640,AF,NA,NA-KH,Windhoek,yes,FYWH,WDH,FYWH,,http://airports.com.na/,https://en.wikipedia.org/wiki/Windhoek_Hosea_Kutako_International_Airport,J.G. Strijdom Airport
+3024,FYAR,medium_airport,Arandis Airport,-22.461875,14.979322,1905,AF,NA,NA-ER,Arandis,no,FYAR,ADI,FYAR,,,https://en.wikipedia.org/wiki/Arandis_Airport,
+315385,FYAA,small_airport,Ai-Ais Airport,-27.995,17.5966,2000,AF,NA,NA-KA,Ai-Ais,no,FYAA,AIW,FYAA,,,,
+29539,FYAB,small_airport,Aroab B Airport,-26.7761,19.633101,3235,AF,NA,NA-KA,Aroab,no,FYAB,,FYAB,,,,
+5023,NZAA,large_airport,Auckland International Airport,-37.01199,174.786331,23,OC,NZ,NZ-AUK,Auckland,yes,NZAA,AKL,NZAA,,http://www.auckland-airport.co.nz/,https://en.wikipedia.org/wiki/Auckland_International_Airport,
+5024,NZAP,medium_airport,Taupo Airport,-38.73970031738281,176.08399963378906,1335,OC,NZ,NZ-WKO,Taupo,yes,NZAP,TUO,NZAP,,,https://en.wikipedia.org/wiki/Taupo_Airport,
+42261,NZ-0001,small_airport,Mesopotamia Station Airstrip,-43.641170501708984,170.90237426757812,,OC,NZ,NZ-CAN,,no,,,,,http://www.mesopotamia.co.nz/transport.html,,
+595890,NZAW,seaplane_base,Auckland Harbour Water Aerodrome,-36.833333,174.766667,0,OC,NZ,NZ-AUK,Aukland,no,NZAW,,NZAW,,,,
+315020,NZ-0023,heliport,Middlemore Hospital Helipad,-36.9632,174.8452,10,OC,NZ,NZ-AUK,Aukland,no,NZMM,,NZMM,,,,Middlemore
+4490,LSGG,large_airport,Geneva International Airport,46.238098,6.10895,1411,EU,CH,CH-GE,Geneva,yes,LSGG,GVA,LSGG,,https://www.gva.ch/,https://en.wikipedia.org/wiki/Geneva_Airport,Cointrin Airport
+4489,LSGC,medium_airport,Les Eplatures Airport,47.083900451699996,6.792840003970001,3368,EU,CH,CH-NE,La Chaux-de-Fonds,no,LSGC,,LSGC,,http://www.leseplaturesairport.ch,https://en.wikipedia.org/wiki/Les_Eplatures_Airport,
+316432,CH-0002,small_airport,Croix de Coeur Altiport,46.123348,7.234131,7087,EU,CH,CH-VS,Riddes,no,LSYQ,,,,,,"Altiport de Croix de Coeur, Altiport de Verbier"
+324872,CH-0007,closed,Ulrichen Air Base,46.50193,8.299415,4409,EU,CH,CH-VS,Obergoms,no,,,,,,,LSMC
+5023,NZAA,large_airport,Auckland International Airport,-37.01199,174.786331,23,OC,NZ,NZ-AUK,Auckland,yes,NZAA,AKL,NZAA,,http://www.auckland-airport.co.nz/,https://en.wikipedia.org/wiki/Auckland_International_Airport,
+123,BIKF,large_airport,Keflavik International Airport,63.985001,-22.6056,171,EU,IS,IS-2,Reykjavík,yes,BIKF,KEF,BIKF,,https://www.isavia.is/en/keflavik-airport,https://en.wikipedia.org/wiki/Keflav%C3%ADk_International_Airport,"Keflavik Naval Air Station, REK"
+118,BIBD,medium_airport,Bildudalur Airport,65.641296,-23.5462,18,EU,IS,IS-4,Bildudalur,no,BIBD,BIU,BIBD,,,https://en.wikipedia.org/wiki/B%C3%ADldudalur_Airport,
+2563,ELLX,large_airport,Luxembourg-Findel International Airport,49.626845,6.212134,1234,EU,LU,LU-L,Luxembourg,yes,ELLX,LUX,ELLX,,https://www.lux-airport.lu/en/,https://en.wikipedia.org/wiki/Luxembourg-Findel_International_Airport,
+30188,ELNT,small_airport,Wiltz-Noertrange Airfield,49.981098,5.91778,1522,EU,LU,LU-W,Winseler,no,,,ELNT,,http://www.geocities.com/CapeCanaveral/Lab/3407/noertran.html,https://fr.wikipedia.org/wiki/A%C3%A9rodrome_de_Noertrange,
+9900001,TEST-BLANK,small_airport,Synthetic Test Airstrip (blank country),,,,EU,,,,no,,,,,,,
+9900002,TEST-ZZ,medium_airport,Synthetic Test Airport (unknown country ZZ),,,,EU,ZZ,ZZ-U-A,,no,,,,,,,

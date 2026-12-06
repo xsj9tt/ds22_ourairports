@@ -1,0 +1,240 @@
+iso_country,country_name,large_airport,medium_airport,small_airport,total_airports
+US,United States,95,822,15213,16130
+BR,Brazil,28,110,5615,5753
+AU,Australia,16,177,2086,2279
+MX,Mexico,29,42,1506,1577
+CA,Canada,17,233,1254,1504
+FR,France,18,117,1054,1189
+GB,United Kingdom,17,71,962,1050
+RU,Russia,44,211,692,947
+DE,Germany,22,53,766,841
+AR,Argentina,13,60,742,815
+CO,Colombia,6,54,603,663
+IT,Italy,25,48,587,660
+ID,Indonesia,19,63,541,623
+CN,China,69,265,247,581
+PG,Papua New Guinea,2,19,556,577
+ZA,South Africa,11,51,474,536
+VE,Venezuela,7,43,468,518
+CL,Chile,8,25,348,381
+ES,Spain,21,34,310,365
+KE,Kenya,4,14,326,344
+PL,Poland,11,16,301,328
+EC,Ecuador,4,13,303,320
+IN,India,43,98,178,319
+NA,Namibia,2,12,280,294
+JP,Japan,29,79,171,279
+CD,Democratic Republic of the Congo,4,17,248,269
+CZ,Czech Republic,4,10,251,265
+PH,Philippines,15,42,187,244
+NZ,New Zealand,4,34,184,222
+BO,Bolivia,6,14,195,215
+SE,Sweden,11,35,164,210
+TZ,Tanzania,4,8,194,206
+IR,Iran,15,49,119,183
+PE,Peru,9,22,143,174
+UA,Ukraine,4,32,117,153
+NO,Norway,10,33,104,147
+ZW,Zimbabwe,3,6,138,147
+CR,Costa Rica,2,15,115,132
+HN,Honduras,3,5,122,130
+PT,Portugal,5,26,98,129
+BW,Botswana,4,3,120,127
+ZM,Zambia,4,6,113,123
+TR,Turkey,16,52,53,121
+CU,Cuba,6,19,95,120
+SK,Slovakia,1,6,109,116
+PK,Pakistan,11,28,76,115
+AO,Angola,2,20,90,112
+RO,Romania,12,9,91,112
+HU,Hungary,3,7,101,111
+KZ,Kazakhstan,19,9,82,110
+TH,Thailand,10,33,65,108
+BG,Bulgaria,4,5,99,108
+IE,Ireland,4,6,94,104
+DK,Denmark,5,12,85,102
+KR,South Korea,8,16,75,99
+MY,Malaysia,8,21,69,98
+DZ,Algeria,12,27,59,98
+FI,Finland,10,21,66,97
+SS,South Sudan,1,3,93,97
+PY,Paraguay,3,11,81,95
+MZ,Mozambique,4,12,79,95
+MG,Madagascar,4,19,71,94
+SA,Saudi Arabia,17,23,49,89
+GR,Greece,11,18,53,82
+KP,North Korea,1,16,62,79
+IS,Iceland,2,11,64,77
+LY,Libya,4,9,62,75
+PA,Panama,1,8,66,75
+MM,Myanmar,3,19,52,74
+EG,Egypt,14,19,39,72
+IQ,Iraq,6,24,39,69
+CH,Switzerland,2,11,55,68
+AF,Afghanistan,4,5,59,68
+UY,Uruguay,1,6,58,65
+AT,Austria,6,3,55,64
+LT,Lithuania,3,4,56,63
+GT,Guatemala,1,6,54,61
+UZ,Uzbekistan,6,6,49,61
+GY,Guyana,1,3,55,59
+ET,Ethiopia,4,12,42,58
+SR,Suriname,1,0,55,56
+TW,Taiwan,7,13,36,56
+CG,Republic of the Congo,2,4,50,56
+LV,Latvia,2,2,51,55
+PF,French Polynesia,1,25,28,54
+BS,Bahamas,3,25,25,53
+HR,Croatia,6,3,44,53
+NG,Nigeria,12,17,21,50
+NP,Nepal,3,6,41,50
+BF,Burkina Faso,2,0,47,49
+BE,Belgium,3,8,37,48
+TD,Chad,1,4,42,47
+RS,Serbia,2,3,41,46
+CM,Cameroon,3,7,34,44
+BY,Belarus,2,8,34,44
+SD,Sudan,2,8,34,44
+SY,Syria,2,8,34,44
+CF,Central African Republic,1,1,41,43
+GA,Gabon,2,9,32,43
+AE,United Arab Emirates,8,4,31,43
+SI,Slovenia,1,3,38,42
+NL,Netherlands,5,9,27,41
+UG,Uganda,1,4,36,41
+SO,Somalia,3,2,35,40
+IL,Israel,2,7,30,39
+NI,Nicaragua,1,2,36,39
+YE,Yemen,4,6,27,37
+VN,Vietnam,9,13,15,37
+MN,Mongolia,2,12,23,37
+OM,Oman,4,5,28,37
+MA,Morocco,12,7,17,36
+SB,Solomon Islands,1,1,34,36
+EE,Estonia,1,5,29,35
+FK,Falkland Islands,0,1,33,34
+LS,Lesotho,1,0,33,34
+MH,Marshall Islands,1,1,31,33
+AZ,Azerbaijan,3,11,19,33
+AQ,Antarctica,0,6,26,32
+DO,Dominican Republic,4,6,22,32
+VU,Vanuatu,1,3,27,31
+CI,Côte d'Ivoire,2,5,22,29
+ML,Mali,2,3,24,29
+BZ,Belize,1,8,19,28
+SV,El Salvador,1,1,25,27
+MW,Malawi,2,3,22,27
+FJ,Fiji,2,1,23,26
+NE,Niger,1,5,20,26
+MR,Mauritania,2,2,21,25
+GL,Greenland,2,8,15,25
+TM,Turkmenistan,3,5,15,23
+LA,Laos,3,3,15,21
+KI,Kiribati,2,2,17,21
+NC,New Caledonia,1,8,12,21
+JM,Jamaica,2,3,15,20
+TJ,Tajikistan,4,3,13,20
+MV,Maldives,3,4,13,20
+PR,Puerto Rico,1,8,11,20
+SN,Senegal,2,8,10,20
+GE,Georgia,4,8,8,20
+KG,Kyrgyzstan,3,4,13,20
+BA,Bosnia and Herzegovina,4,0,16,20
+ER,Eritrea,0,3,16,19
+LR,Liberia,1,2,16,19
+LK,Sri Lanka,3,7,8,18
+JO,Jordan,3,2,13,18
+BD,Bangladesh,3,6,8,17
+HT,Haiti,2,4,11,17
+GN,Guinea,1,0,16,17
+SC,Seychelles,1,1,15,17
+SZ,Eswatini,1,1,13,15
+CY,Cyprus,3,2,10,15
+EH,Western Sahara (disputed territory),2,2,10,14
+GF,French Guiana,1,3,10,14
+TN,Tunisia,2,10,2,14
+MK,North Macedonia,2,0,11,13
+KH,Cambodia,5,2,5,12
+AM,Armenia,2,1,8,11
+TL,Timor-Leste,2,2,7,11
+GH,Ghana,3,3,5,11
+MD,Moldova,1,4,6,11
+CK,Cook Islands,1,0,9,10
+DJ,Djibouti,1,0,9,10
+BJ,Benin,1,0,9,10
+GW,Guinea-Bissau,1,0,9,10
+SG,Singapore,1,5,3,9
+TC,Turks and Caicos Islands,1,3,5,9
+SL,Sierra Leone,1,3,4,8
+CV,Cape Verde,4,2,2,8
+RW,Rwanda,1,2,5,8
+TG,Togo,2,0,5,7
+LB,Lebanon,1,3,3,7
+GQ,Equatorial Guinea,3,1,3,7
+FM,Micronesia,3,1,3,7
+KW,Kuwait,1,2,4,7
+QA,Qatar,1,2,4,7
+RE,Réunion,2,0,5,7
+TO,Tonga,2,1,3,6
+BI,Burundi,1,1,4,6
+GP,Guadeloupe,1,1,4,6
+VC,Saint Vincent and the Grenadines,1,4,0,5
+MU,Mauritius,1,2,2,5
+ME,Montenegro,1,1,3,5
+WS,Samoa,1,0,3,4
+IM,Isle of Man,1,0,3,4
+BT,Bhutan,1,1,2,4
+MP,Northern Mariana Islands,1,2,1,4
+TF,French Southern and Antarctic Lands,0,0,4,4
+PW,Palau,1,0,2,3
+UM,United States Minor Outlying Islands,0,2,1,3
+VG,British Virgin Islands,1,1,1,3
+TT,Trinidad and Tobago,2,0,1,3
+LU,Luxembourg,1,0,2,3
+KM,Comoros,0,3,0,3
+BH,Bahrain,1,1,1,3
+GU,Guam,1,1,1,3
+AG,Antigua and Barbuda,1,1,1,3
+BQ,Caribbean Netherlands,1,2,0,3
+AL,Albania,1,2,0,3
+AS,American Samoa,1,0,2,3
+KY,Cayman Islands,1,2,0,3
+BN,Brunei,1,0,1,2
+DM,Dominica,0,2,0,2
+KN,Saint Kitts and Nevis,1,1,0,2
+LC,Saint Lucia,1,1,0,2
+GD,Grenada,1,0,1,2
+GG,Guernsey,0,2,0,2
+HK,Hong Kong,1,1,0,2
+XP,Paracel Islands (disputed),0,0,2,2
+XK,Kosovo,1,0,1,2
+WF,Wallis and Futuna,1,0,1,2
+VI,U.S. Virgin Islands,1,1,0,2
+ST,São Tomé and Principe,1,1,0,2
+PM,Saint Pierre and Miquelon,0,1,1,2
+SH,"Saint Helena, Ascension and Tristan da Cunha",0,2,0,2
+CX,Christmas Island,0,1,0,1
+BM,Bermuda,1,0,0,1
+BL,Saint Barthélemy,0,1,0,1
+AW,Aruba,1,0,0,1
+AI,Anguilla,0,1,0,1
+BB,Barbados,1,0,0,1
+CW,Curaçao,1,0,0,1
+FO,Faroe Islands,1,0,0,1
+CC,Cocos (Keeling) Islands,1,0,0,1
+JE,Jersey,0,1,0,1
+IO,British Indian Ocean Territory,0,1,0,1
+GI,Gibraltar,1,0,0,1
+GM,Gambia,1,0,0,1
+MT,Malta,1,0,0,1
+MF,Saint Martin,0,1,0,1
+MO,Macau,1,0,0,1
+MQ,Martinique,1,0,0,1
+NU,Niue,0,1,0,1
+NR,Nauru,0,1,0,1
+MS,Montserrat,1,0,0,1
+NF,Norfolk Island,0,1,0,1
+SX,Sint Maarten,1,0,0,1
+SM,San Marino,0,0,1,1
+TV,Tuvalu,0,1,0,1
+YT,Mayotte,1,0,0,1
