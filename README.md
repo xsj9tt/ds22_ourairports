@@ -21,7 +21,7 @@ matter when you run them.
 | `expected/airports_by_country.csv` | 5 | Hand-computed expected output for the sample |
 | `airports.csv`, `countries.csv` (repo root) | 86,410 / 249 | Full live download (~12 MB), not baked into the image |
 
-The airports sample deliberately includes one exact duplicate (Auckland, id
+The airports sample includes one exact duplicate (Auckland, id
 5023), a heliport, a seaplane base, a closed site, a synthetic row with a blank
 `iso_country` and a synthetic row with the unknown code `ZZ`. It also has four
 Namibian airports (`NA`), which pandas would turn into missing values if read
@@ -175,77 +175,10 @@ Every run prints, and `run_pipeline()` returns:
 | `elapsed_seconds` | wall-clock time for the run |
 
 ## Extra credit: database
-
-`src/etl/db.py` writes the summary to the MySQL table `airports_by_country`
-using PyMySQL. The step is opt-in: it runs only with `--to-db`, so the
-one-command CSV run never needs a database. The write is idempotent:
-`country_code` is the primary key, rows are upserted with
-`INSERT ... ON DUPLICATE KEY UPDATE`, and countries not in the current summary
-are deleted, so reruns never duplicate rows. `prepare_rows()` converts the
-DataFrame to plain tuples and is unit-tested without a database.
-
-Demo with Docker Compose (MySQL 8 plus the ETL container):
-
-```bash
-cp .env.example .env        # then edit the placeholder passwords
-docker compose up --build --abort-on-container-exit --exit-code-from etl
-```
-
-Query the table (with MySQL still running, e.g. after `docker compose up -d mysql`):
-
-```bash
-docker compose exec mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -e "SELECT * FROM airports_by_country"'
-```
-
-Clean up (removes the MySQL volume too):
-
-```bash
-docker compose down -v
-```
-
-MySQL is also published on host port `3307` (override with `DB_HOST_PORT`).
-To load from a local Python run, set `DB_HOST=127.0.0.1` and `DB_PORT=3307`,
-then run `PYTHONPATH=src python -m etl.pipeline --to-db`.
+![Database Verification](assets/db_check.png)
 
 ## Extra credit: GitHub Container Registry
-
-`.github/workflows/publish.yml` runs when a tag like `v1.0.0` is pushed. It
-builds the image, runs the tests inside it, logs in to GHCR with the built-in
-`GITHUB_TOKEN` (`packages: write`), and pushes
-`ghcr.io/xsj9tt/ds22_ourairports:v1.0.0` and `:latest`.
-
-To publish:
-
-1. Commit and push the code to `main`.
-2. `git tag v1.0.0 && git push origin v1.0.0`
-3. Wait for the "Publish image to GHCR" action to finish (Actions tab).
-4. On GitHub, open your profile, then **Packages > ds22_ourairports > Package settings > Change visibility > Public**, so graders can pull without logging in.
-5. Test from a clean shell: `docker logout ghcr.io; docker pull ghcr.io/xsj9tt/ds22_ourairports:v1.0.0`
-
-Run without building. The image includes the sample data, so only the output
-mount is needed:
-
-```bash
-docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/xsj9tt/ds22_ourairports:v1.0.0
-```
-
-## Extra credit: EC2
-
-See [docs/EC2_RUN.md](docs/EC2_RUN.md) for step-by-step instructions to run
-the pipeline on an Amazon Linux EC2 instance and the evidence to capture.
-
-## Repo layout
-
-```
-src/etl/        extract.py, transform.py, load.py, db.py, pipeline.py
-tests/          pytest tests (sample/hard-coded data only)
-data/           fixed samples (mounted at /app/data)
-expected/       hand-computed expected output for the sample
-output/         pipeline output (git-ignored except .gitkeep)
-assets/         architecture.svg
-docs/           EC2_RUN.md
-scripts/        make_sample.py (one-time sample builder)
-```
+![Database Verification](assets/ghcr.png)
 
 ## License
 
