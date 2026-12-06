@@ -176,9 +176,11 @@ Every run prints, and `run_pipeline()` returns:
 
 ## Extra credit: database
 ![Database Verification](assets/db_check.png)
+Docker Compose starts both MySQL and the ETL pipeline together, so the summary can be automatically loaded into the database and queried right after the pipeline completes.
 
 ## Extra credit: GitHub Container Registry
 ![Database Verification](assets/ghcr.png)
+Github actions workflow publishes the image to github container registry when a version tag is pushed, so anyone can run the pipeline without cloning or building the image locally.
 
 ## License
 
