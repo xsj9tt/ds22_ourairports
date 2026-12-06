@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="README_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="ourairports-etl-airports-per-country" class="level1">
+<h1>OurAirports ETL: airports per country</h1>
+<p>A small, containerized ETL pipeline (Python 3.12 + pandas) that reads the OurAirports <code>airports.csv</code> and <code>countries.csv</code>, cleans the airports and writes one row per country with the number of large, medium and small airports.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/architecture.svg" class="img-fluid figure-img"></p>
+<figcaption>Architecture diagram</figcaption>
+</figure>
+</div>
+<section id="data-source-and-credit" class="level2">
+<h2 class="anchored" data-anchor-id="data-source-and-credit">Data source and credit</h2>
+<p>Data: <a href="https://ourairports.com/data/">OurAirports</a> by David Megginson and contributors, released into the <strong>public domain</strong>. The full files are updated daily, so this repo also ships a <strong>small fixed sample</strong> (<code>data/*_sample.csv</code>). Tests and the default run use only the sample, so results are repeatable no matter when you run them.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Rows</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data/airports_sample.csv</code></td>
+<td>20</td>
+<td>Fixed sample (real rows plus test cases)</td>
+</tr>
+<tr class="even">
+<td><code>data/countries_sample.csv</code></td>
+<td>6</td>
+<td>Fixed sample (includes Andorra, which has no sample airports)</td>
+</tr>
+<tr class="odd">
+<td><code>expected/airports_by_country.csv</code></td>
+<td>5</td>
+<td>Hand-computed expected output for the sample</td>
+</tr>
+<tr class="even">
+<td><code>airports.csv</code>, <code>countries.csv</code> (repo root)</td>
+<td>86,410 / 249</td>
+<td>Full live download (~12 MB), not baked into the image</td>
+</tr>
+</tbody>
+</table>
+<p>The airports sample deliberately includes one exact duplicate (Auckland, id 5023), a heliport, a seaplane base, a closed site, a synthetic row with a blank <code>iso_country</code> and a synthetic row with the unknown code <code>ZZ</code>. It also has four Namibian airports (<code>NA</code>), which pandas would turn into missing values if read with default settings. <code>scripts/make_sample.py</code> documents how the real rows were excerpted. It is a one-time helper, not part of the pipeline.</p>
+</section>
+<section id="pipeline-stages-srcetl" class="level2">
+<h2 class="anchored" data-anchor-id="pipeline-stages-srcetl">Pipeline stages (<code>src/etl/</code>)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Module</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Extract</td>
+<td><code>extract.py</code></td>
+<td><code>extract(airports_path, countries_path)</code> reads both CSVs with <code>dtype=str, keep_default_na=False</code>, so Namibia’s <code>"NA"</code> is kept as text.</td>
+</tr>
+<tr class="even">
+<td>Transform</td>
+<td><code>transform.py</code></td>
+<td><code>transform(airports, countries)</code> runs four small steps: (1) drop duplicate airports by <code>id</code>, (2) keep only <code>large_airport</code>, <code>medium_airport</code> and <code>small_airport</code>, (3) reject rows whose <code>iso_country</code> is blank or not in <code>countries.code</code>, (4) join country names (selecting only <code>code</code>/<code>name</code> first to avoid <code>name_x</code>/<code>name_y</code>) and count per country and type. Sorted by <code>airport_count</code> descending, then <code>country_code</code> ascending.</td>
+</tr>
+<tr class="odd">
+<td>Load</td>
+<td><code>load.py</code></td>
+<td><code>load(summary_df, out_path)</code> creates the parent folder and writes the CSV (<code>index=False</code>).</td>
+</tr>
+<tr class="even">
+<td>Load (optional)</td>
+<td><code>db.py</code></td>
+<td>Writes the summary to MySQL when you pass <code>--to-db</code>. See the database section below.</td>
+</tr>
+<tr class="odd">
+<td>Orchestration</td>
+<td><code>pipeline.py</code></td>
+<td><code>run_pipeline(...)</code> runs every stage and returns run metrics; <code>main()</code> adds the command-line interface.</td>
+</tr>
+</tbody>
+</table>
+<p>Output columns: <code>country_code, country_name, airport_count, large_airport, medium_airport, small_airport</code>.</p>
+</section>
+<section id="quick-start-docker" class="level2">
+<h2 class="anchored" data-anchor-id="quick-start-docker">Quick start (Docker)</h2>
+<p>Run these from the repo root. No database is needed.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> airports-etl .</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">/data:/app/data"</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">/output:/app/output"</span> airports-etl</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> airports-etl python <span class="at">-m</span> pytest <span class="at">-v</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On Windows PowerShell, replace <code>$(pwd)</code> with <code>${PWD}</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>docker run <span class="op">--</span>rm <span class="op">-</span>v <span class="st">"</span><span class="pp">${</span><span class="va">PWD</span><span class="pp">}</span><span class="st">/data:/app/data"</span> <span class="op">-</span>v <span class="st">"</span><span class="pp">${</span><span class="va">PWD</span><span class="pp">}</span><span class="st">/output:/app/output"</span> airports-etl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The result is written to <strong><code>output/airports_by_country.csv</code></strong> on the host. Because <code>data/</code> and <code>output/</code> are bind-mounted, the output stays on the host after the <code>--rm</code> container is removed.</p>
+<section id="expected-output-for-the-sample" class="level3">
+<h3 class="anchored" data-anchor-id="expected-output-for-the-sample">Expected output for the sample</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>country_code</th>
+<th>country_name</th>
+<th>airport_count</th>
+<th>large_airport</th>
+<th>medium_airport</th>
+<th>small_airport</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NA</td>
+<td>Namibia</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>CH</td>
+<td>Switzerland</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>NZ</td>
+<td>New Zealand</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>IS</td>
+<td>Iceland</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>LU</td>
+<td>Luxembourg</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Andorra (<code>AD</code>) is in <code>countries_sample.csv</code> but has no sample airports, so it does not appear.</p>
+</section>
+<section id="expected-metrics-for-the-sample" class="level3">
+<h3 class="anchored" data-anchor-id="expected-metrics-for-the-sample">Expected metrics for the sample</h3>
+<pre><code>records_read: 20
+duplicates_removed: 1
+filtered_by_type: 3
+rejected_invalid_country: 2
+airports_counted: 14
+records_written: 5
+output_path: output/airports_by_country.csv
+elapsed_seconds: &lt;varies, ~0.1&gt;</code></pre>
+</section>
+</section>
+<section id="running-on-the-full-files" class="level2">
+<h2 class="anchored" data-anchor-id="running-on-the-full-files">Running on the full files</h2>
+<p>The full CSVs are kept out of the image (see <code>.dockerignore</code>) and mounted read-only at run time:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> <span class="st">"</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">/airports.csv:/app/full/airports.csv:ro"</span> <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> <span class="st">"</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">/countries.csv:/app/full/countries.csv:ro"</span> <span class="dt">\</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> <span class="st">"</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">/output:/app/output"</span> <span class="dt">\</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  airports-etl python <span class="at">-m</span> etl.pipeline <span class="dt">\</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--airports</span> full/airports.csv <span class="at">--countries</span> full/countries.csv <span class="dt">\</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">--out</span> output/airports_by_country_full.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you put the full files in <code>data/</code> instead, the default <code>data/</code> mount is enough: <code>... airports-etl python -m etl.pipeline --airports data/airports.csv --countries data/countries.csv</code>.</p>
+<p>Results from the 2026-12-01 download (these change as the live data updates):</p>
+<pre><code>records_read: 86410
+duplicates_removed: 0
+filtered_by_type: 38339
+rejected_invalid_country: 0
+airports_counted: 48071
+records_written: 239</code></pre>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>country_code</th>
+<th>country_name</th>
+<th>airport_count</th>
+<th>large</th>
+<th>medium</th>
+<th>small</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>US</td>
+<td>United States</td>
+<td>16130</td>
+<td>95</td>
+<td>822</td>
+<td>15213</td>
+</tr>
+<tr class="even">
+<td>BR</td>
+<td>Brazil</td>
+<td>5753</td>
+<td>28</td>
+<td>110</td>
+<td>5615</td>
+</tr>
+<tr class="odd">
+<td>AU</td>
+<td>Australia</td>
+<td>2279</td>
+<td>16</td>
+<td>177</td>
+<td>2086</td>
+</tr>
+<tr class="even">
+<td>MX</td>
+<td>Mexico</td>
+<td>1577</td>
+<td>29</td>
+<td>42</td>
+<td>1506</td>
+</tr>
+<tr class="odd">
+<td>CA</td>
+<td>Canada</td>
+<td>1504</td>
+<td>17</td>
+<td>233</td>
+<td>1254</td>
+</tr>
+</tbody>
+</table>
+<p>Namibia appears with 294 airports (2 large, 12 medium, 280 small).</p>
+</section>
+<section id="running-without-docker" class="level2">
+<h2 class="anchored" data-anchor-id="running-without-docker">Running without Docker</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>src <span class="ex">python</span> <span class="at">-m</span> etl.pipeline            <span class="co"># sample -&gt; output/airports_by_country.csv</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>src <span class="ex">python</span> <span class="at">-m</span> etl.pipeline <span class="at">--airports</span> airports.csv <span class="at">--countries</span> countries.csv</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest <span class="at">-v</span>                              <span class="co"># pytest.ini sets pythonpath = src</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Options: <code>--airports</code>, <code>--countries</code>, <code>--out</code> (defaults: the two sample files and <code>output/airports_by_country.csv</code>) and <code>--to-db</code>.</p>
+</section>
+<section id="tests" class="level2">
+<h2 class="anchored" data-anchor-id="tests">Tests</h2>
+<p><code>tests/</code> has 9 pytest tests. They use only the sample files or hard-coded data, never the full CSVs, the network or a database:</p>
+<ul>
+<li>extraction: row count, columns, and <code>"NA"</code> survives</li>
+<li>transformation: exact per-country/per-type counts plus duplicate and type-filter stats</li>
+<li>invalid data: blank, whitespace and unknown (<code>ZZ</code>) country codes are rejected and counted</li>
+<li>Namibia <code>"NA"</code> is not treated as missing</li>
+<li>loading: writes to <code>tmp_path</code>, creates nested folders, reads back exact values</li>
+<li>full pipeline: output equals <code>expected/airports_by_country.csv</code> and the metrics match</li>
+<li>database: row preparation, upsert SQL against a mocked connection, and env-var config</li>
+</ul>
+<p>pytest exits non-zero when any test fails.</p>
+</section>
+<section id="configuration" class="level2">
+<h2 class="anchored" data-anchor-id="configuration">Configuration</h2>
+<p>The CSV pipeline needs no configuration. Environment variables are used only by the optional database load: <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>, <code>DB_NAME</code> (plus <code>DB_ROOT_PASSWORD</code> for the compose MySQL container). Copy <code>.env.example</code> to <code>.env</code> and fill it in. <code>.env</code> is git-ignored; never commit it.</p>
+</section>
+<section id="extra-credit-run-metrics" class="level2">
+<h2 class="anchored" data-anchor-id="extra-credit-run-metrics">Extra credit: run metrics</h2>
+<p>Every run prints, and <code>run_pipeline()</code> returns:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>records_read</code></td>
+<td>airport rows read from the input</td>
+</tr>
+<tr class="even">
+<td><code>duplicates_removed</code></td>
+<td>rows dropped because their <code>id</code> was already seen</td>
+</tr>
+<tr class="odd">
+<td><code>filtered_by_type</code></td>
+<td>rows that were not large/medium/small airports (heliport, closed, seaplane_base, balloonport)</td>
+</tr>
+<tr class="even">
+<td><code>rejected_invalid_country</code></td>
+<td>rows with a blank <code>iso_country</code> or a code not in the countries file</td>
+</tr>
+<tr class="odd">
+<td><code>airports_counted</code></td>
+<td>airports that made it into the summary</td>
+</tr>
+<tr class="even">
+<td><code>records_written</code></td>
+<td>rows (countries) written to the output CSV</td>
+</tr>
+<tr class="odd">
+<td><code>db_rows_written</code></td>
+<td>rows upserted into MySQL (only with <code>--to-db</code>)</td>
+</tr>
+<tr class="even">
+<td><code>elapsed_seconds</code></td>
+<td>wall-clock time for the run</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="extra-credit-database" class="level2">
+<h2 class="anchored" data-anchor-id="extra-credit-database">Extra credit: database</h2>
+<p><code>src/etl/db.py</code> writes the summary to the MySQL table <code>airports_by_country</code> using PyMySQL. The step is opt-in: it runs only with <code>--to-db</code>, so the one-command CSV run never needs a database. The write is idempotent: <code>country_code</code> is the primary key, rows are upserted with <code>INSERT ... ON DUPLICATE KEY UPDATE</code>, and countries not in the current summary are deleted, so reruns never duplicate rows. <code>prepare_rows()</code> converts the DataFrame to plain tuples and is unit-tested without a database.</p>
+<p>Demo with Docker Compose (MySQL 8 plus the ETL container):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .env.example .env        <span class="co"># then edit the placeholder passwords</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">--build</span> <span class="at">--abort-on-container-exit</span> <span class="at">--exit-code-from</span> etl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Query the table (with MySQL still running, e.g.&nbsp;after <code>docker compose up -d mysql</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose exec mysql sh <span class="at">-c</span> <span class="st">'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -e "SELECT * FROM airports_by_country"'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Clean up (removes the MySQL volume too):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose down <span class="at">-v</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>MySQL is also published on host port <code>3307</code> (override with <code>DB_HOST_PORT</code>). To load from a local Python run, set <code>DB_HOST=127.0.0.1</code> and <code>DB_PORT=3307</code>, then run <code>PYTHONPATH=src python -m etl.pipeline --to-db</code>.</p>
+</section>
+<section id="extra-credit-github-container-registry" class="level2">
+<h2 class="anchored" data-anchor-id="extra-credit-github-container-registry">Extra credit: GitHub Container Registry</h2>
+<p><code>.github/workflows/publish.yml</code> runs when a tag like <code>v1.0.0</code> is pushed. It builds the image, runs the tests inside it, logs in to GHCR with the built-in <code>GITHUB_TOKEN</code> (<code>packages: write</code>), and pushes <code>ghcr.io/xsj9tt/ds22_ourairports:v1.0.0</code> and <code>:latest</code>.</p>
+<p>To publish:</p>
+<ol type="1">
+<li>Commit and push the code to <code>main</code>.</li>
+<li><code>git tag v1.0.0 &amp;&amp; git push origin v1.0.0</code></li>
+<li>Wait for the “Publish image to GHCR” action to finish (Actions tab).</li>
+<li>On GitHub, open your profile, then <strong>Packages &gt; ds22_ourairports &gt; Package settings &gt; Change visibility &gt; Public</strong>, so graders can pull without logging in.</li>
+<li>Test from a clean shell: <code>docker logout ghcr.io; docker pull ghcr.io/xsj9tt/ds22_ourairports:v1.0.0</code></li>
+</ol>
+<p>Run without building. The image includes the sample data, so only the output mount is needed:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">/output:/app/output"</span> ghcr.io/xsj9tt/ds22_ourairports:v1.0.0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="extra-credit-ec2" class="level2">
+<h2 class="anchored" data-anchor-id="extra-credit-ec2">Extra credit: EC2</h2>
+<p>See <a href="docs/EC2_RUN.md">docs/EC2_RUN.md</a> for step-by-step instructions to run the pipeline on an Amazon Linux EC2 instance and the evidence to capture.</p>
+</section>
+<section id="repo-layout" class="level2">
+<h2 class="anchored" data-anchor-id="repo-layout">Repo layout</h2>
+<pre><code>src/etl/        extract.py, transform.py, load.py, db.py, pipeline.py
+tests/          pytest tests (sample/hard-coded data only)
+data/           fixed samples (mounted at /app/data)
+expected/       hand-computed expected output for the sample
+output/         pipeline output (git-ignored except .gitkeep)
+assets/         architecture.svg
+docs/           EC2_RUN.md
+scripts/        make_sample.py (one-time sample builder)</code></pre>
+</section>
+<section id="license" class="level2">
+<h2 class="anchored" data-anchor-id="license">License</h2>
+<p>MIT (see <code>LICENSE</code>). The OurAirports data is public domain.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
